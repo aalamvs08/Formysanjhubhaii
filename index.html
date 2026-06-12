@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;scroll-behavior:smooth}
+body{background:#0f0f14;color:#fff;overflow-x:hidden}
+.hero,.section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px}
+.hero{background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.75)),url('hug.jpg') center/cover}
+.card{width:min(900px,95%);background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border-radius:24px;padding:30px;text-align:center;box-shadow:0 0 30px rgba(255,255,255,.08)}
+h1{font-size:3rem;margin-bottom:15px}
+h2{margin-bottom:15px}
+p{line-height:1.8}
+.btn{padding:14px 28px;border:none;border-radius:40px;cursor:pointer;font-weight:bold;margin-top:20px}
+.counter{font-size:3rem;color:#ff9fbe;margin:15px 0}
+.gallery img{width:100%;max-height:500px;object-fit:cover;border-radius:18px}
+.reason{min-height:70px;font-size:1.2rem;margin:15px}
+#secret{display:none;margin-top:20px}
+.heart,.star{position:fixed;pointer-events:none}
+.heart{animation:float 8s linear infinite}
+.star{animation:twinkle 3s linear infinite}
+@keyframes float{from{transform:translateY(100vh)}to{transform:translateY(-100px);opacity:0}}
+@keyframes twinkle{50%{opacity:.2}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div class="card">
+<h1>3 November 2025 ❤️</h1>
+<p id="type"></p>
+<a href="#journey"><button class="btn">Our Journey ↓</button></a>
+</div>
+</section>
+
+<section id="journey" class="section">
+<div class="card">
+<h2>We've Been Making Memories For</h2>
+<div id="days" class="counter"></div>
+<p>Every day since our story began. ❤️</p>
+</div>
+</section>
+
+<section class="section">
+<div class="card gallery">
+<h2>Memory Gallery 📸</h2>
+<img id="slide" src="hug.jpg">
+<p style="margin-top:15px">Replace photo1.jpg ... photo5.jpg in GitHub with your own pictures.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h2>Reasons I Love You ❤️</h2>
+<div id="reason" class="reason">Click below 😊</div>
+<button class="btn" onclick="reason()">Show Another Reason</button>
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h2>One More Thing...</h2>
+<button class="btn" onclick="secret()">Open Secret Message ❤️</button>
+<div id="secret">
+<p>
+I didn't make this website to win an argument.<br><br>
+I made it because sometimes photos remember things that people forget.<br><br>
+When I look at these pictures, I remember the smiles, the laughter, and how easy it was to be happy around you.<br><br>
+If this website makes you smile for even a few seconds, then it has already done its job. ❤️
+</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h1>Thank You ❤️</h1>
+<p>
+Some stories are written in books.<br>
+Ours was written in smiles, memories, conversations and moments that made life brighter.<br><br>
+Thank you for being part of my story.
+</p>
+</div>
+</section>
+
+<script>
+const msg="Some photos capture a moment. This one captures a feeling. ❤️";
+let i=0;
+(function t(){if(i<msg.length){type.innerHTML+=msg[i++];setTimeout(t,55)}})();
+
+const start=new Date("2025-11-03");
+function update(){
+const d=Math.floor((new Date()-start)/(1000*60*60*24));
+days.innerHTML=d+" Days";
+}
+update();
+
+const photos=["hug.jpg","photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg"];
+let p=0;
+setInterval(()=>{
+p=(p+1)%photos.length;
+slide.src=photos[p];
+},3500);
+
+const reasons=[
+"You somehow became my favorite notification ❤️",
+"You make ordinary moments feel special ✨",
+"You look beautiful when you're happy 😊",
+"You turned days into memories 🌸",
+"My camera roll became better after you 📸",
+"You make me smile without trying ❤️",
+"Being around you feels like home."
+];
+function reason(){
+reasonDiv=document.getElementById("reason");
+reasonDiv.innerHTML=reasons[Math.floor(Math.random()*reasons.length)];
+}
+
+function secret(){document.getElementById("secret").style.display="block";}
+
+setInterval(()=>{
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},500);
+
+for(let s=0;s<60;s++){
+const star=document.createElement("div");
+star.className="star";
+star.innerHTML="✦";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+document.body.appendChild(star);
+}
+
+document.addEventListener("keydown",e=>{
+if(e.key==="h"||e.key==="H"){
+alert("I love you more than this website can explain ❤️");
+}
+});
+</script>
+</body>
+</html>
